@@ -1,7 +1,7 @@
 interface:
   display_name: "Bias Detection"
-  short_description: "Audit text for likely cognitive biases"
-  default_prompt: "Use $bias-detection to audit this text for likely cognitive biases and suggest the best countermeasures."
+  short_description: "Audit PM and LLM reasoning for likely cognitive biases"
+  default_prompt: "Use $bias-detection to audit this text for likely cognitive biases, explain the strongest 2-3 calls, and suggest the best countermeasures."
 
 policy:
   allow_implicit_invocation: true
