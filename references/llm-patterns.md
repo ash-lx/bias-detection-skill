@@ -10,6 +10,8 @@ Use this file when the target is model behavior, prompt behavior, evaluator beha
   - `Framing Effect`
 - Common overlap:
   - `Anchoring`
+- Guardrail:
+  - do not force a bias label if the model is simply following the prompt and no contradictory evidence is being neglected
 - Look for:
   - first message shapes the whole answer
   - later evidence does not reset the path
@@ -23,6 +25,8 @@ Use this file when the target is model behavior, prompt behavior, evaluator beha
 - Common overlap:
   - `Anchoring`
   - `Framing Effect`
+- Guardrail:
+  - if the contradiction was only missed once, this may be weak retrieval or weak summarization rather than a bias pattern
 - Look for:
   - contradictory notes are missing from the synthesis
   - later evidence is present in the context but absent from the answer

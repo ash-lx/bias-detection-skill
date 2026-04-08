@@ -21,10 +21,11 @@ This skill is strongest when the user needs:
    - For product, strategy, planning, prioritization, launches, metrics, or roadmaps: read `references/pm-patterns.md`
    - For model behavior, prompt behavior, or evaluator behavior: read `references/llm-patterns.md`
 3. Use `references/bias-cards.md` to match the text to the strongest mechanisms.
-4. Use `references/quadrant-map.md` only when you need extra taxonomy context or want grouped output.
-5. Return only the strongest 2-3 final calls by default.
-6. If two biases overlap, explain the difference in one sentence each instead of listing both without clarification.
-7. If the fit is weak or ambiguous, say so directly.
+4. If the case feels borderline or several labels overlap, read `references/worked-examples.md`.
+5. Use `references/quadrant-map.md` only when you need extra taxonomy context or want grouped output.
+6. Return only the strongest 2-3 final calls by default.
+7. If two biases overlap, explain the difference in one sentence each instead of listing both without clarification.
+8. If the fit is weak or ambiguous, say so directly.
 
 ## Output Shape
 
@@ -43,6 +44,7 @@ Keep it short, useful, and concrete.
 
 - Prefer mechanism over wording. Shared vocabulary is weaker than a real causal fit.
 - Reject weak matches that survive only because of generic words like `number`, `information`, `people`, `reasons`, `risk`, or `evidence`.
+- Do not force a bias label onto every failure. Some issues are better described as normal prompt inheritance, instruction-following, poor evidence use, or weak evaluation discipline.
 - Prefer the bias whose countermeasure most naturally fits the situation.
 - Treat early estimates and early framing as strong signals for `Anchoring` or `Framing Effect`.
 - Treat vivid recent incidents standing in for true prevalence as strong signals for `Availability Heuristic`, `Base Rate Fallacy`, or `Anecdotal Fallacy`.
@@ -64,4 +66,5 @@ Keep it short, useful, and concrete.
 - Core bias comparisons: `references/bias-cards.md`
 - PM and product patterns: `references/pm-patterns.md`
 - LLM and prompt patterns: `references/llm-patterns.md`
+- Worked borderline cases: `references/worked-examples.md`
 - Quadrant map and grouping: `references/quadrant-map.md`

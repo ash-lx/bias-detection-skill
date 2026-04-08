@@ -24,6 +24,18 @@ Use this order:
 - Reject a bias if a nearby alternative explains the pattern more directly.
 - Prefer 2 strong calls over 6 weak ones.
 
+## Bias Or Not?
+
+Not every failure mode should be labeled as a cognitive bias.
+
+Before assigning a bias, ask:
+
+- Is this actually a decision distortion, or just weak execution?
+- Is the issue better explained by prompt inheritance, missing retrieval, summarization loss, or poor evaluation hygiene?
+- Would the bias label help the user act better, or just sound clever?
+
+If the answer is no, say so plainly.
+
 ## Tie-Break Rules
 
 If several candidates overlap, prefer the one that best answers this question:
