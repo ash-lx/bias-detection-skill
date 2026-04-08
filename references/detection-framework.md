@@ -4,53 +4,73 @@
 
 Map a piece of text to the smallest set of biases that best explains the reasoning failure.
 
+The point is not to show taxonomy knowledge. The point is to help someone make a better decision.
+
 ## Ranking Order
+
+Use this order:
 
 1. Mechanism fit
 2. Direct evidence in the text
-3. Countermeasure usefulness
-4. Taxonomy precision
+3. Distinction from nearby alternatives
+4. Countermeasure usefulness
+5. Taxonomy precision
 
 ## Reject Rules
 
-- Reject hits that survive only on shared vocabulary.
-- Reject a bias if you cannot point to a real evidence phrase in the text.
+- Reject a bias if it survives only because of shared vocabulary.
+- Reject a bias if you cannot quote or paraphrase a real evidence phrase from the text.
 - Reject a bias if its countermeasure feels unrelated to the situation.
+- Reject a bias if a nearby alternative explains the pattern more directly.
 - Prefer 2 strong calls over 6 weak ones.
 
-## Common Product And LLM Patterns
+## Tie-Break Rules
 
-- Prior investment becomes the reason to continue:
-  - `Sunk Cost Fallacy`
-  - `Effort Justification`
+If several candidates overlap, prefer the one that best answers this question:
 
-- First number, first estimate, or first frame keeps steering the decision:
-  - `Anchoring`
-  - `Framing Effect`
+`What is the decision process actually doing wrong?`
 
-- Confident tone is doing more work than actual evidence:
-  - `Overconfidence Effect`
-  - `Illusion of Validity`
+Examples:
+- If the main failure is that an early number still dominates, prefer `Anchoring`.
+- If the main failure is that contradiction is ignored, prefer `Confirmation Bias`.
+- If the main failure is that a vivid story beats prevalence, prefer `Availability Heuristic` or `Base Rate Fallacy`.
+- If the main failure is that prior investment is driving continuation, prefer `Sunk Cost Fallacy`.
+- If the main failure is that polished certainty outruns evidence, prefer `Overconfidence Effect` or `Illusion of Validity`.
 
-- Contradictory evidence is ignored while supporting evidence is amplified:
-  - `Confirmation Bias`
+## Overlap Handling
 
-- One vivid incident or anecdote stands in for real prevalence:
-  - `Availability Heuristic`
-  - `Base Rate Fallacy`
-  - `Anecdotal Fallacy`
+Some texts naturally contain more than one bias.
+
+Good overlap:
+- `Sunk Cost Fallacy` + `Effort Justification`
+- `Anchoring` + `Overconfidence Effect`
+- `Availability Heuristic` + `Base Rate Fallacy`
+- `Confirmation Bias` + `Framing Effect`
+
+When you keep both:
+- explain the difference
+- say which one is primary
 
 ## Confidence Guide
 
-- `High`: clear mechanism match plus a direct evidence quote
+- `High`: clear mechanism match plus direct evidence in the text
 - `Medium`: strong fit but one nearby bias also overlaps
-- `Low`: weak signal, partial fit, or very short text
+- `Low`: weak signal, ambiguous text, or too little evidence
 
-## PM-Friendly Default
+## PM-Friendly Output
 
-When in doubt, answer like this:
+Default style:
 
 - `Likely bias`: one line
 - `Why it fits`: one line
-- `Evidence`: quote or paraphrase the triggering phrase
+- `Evidence`: quote or paraphrase the trigger
+- `Why not X`: one line
 - `Countermeasure`: one practical next step
+
+## LLM-Friendly Output
+
+When the target is model behavior:
+
+- say whether the issue is primarily prompt inheritance, evidence neglect, salience overweighting, or confidence inflation
+- then map that failure to the bias label
+- recommend an evaluation or prompt change, not just a conceptual fix
